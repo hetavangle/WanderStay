@@ -1,0 +1,25 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="page-shell auth-page">
+  <section class="auth-card" aria-labelledby="checkout-title">
+    <div class="auth-copy">
+      <p class="section-kicker">Checkout</p>
+      <h1 id="checkout-title"><%= listing.title %></h1>
+      <p><%= listing.location %>, <%= listing.country %></p>
+    </div>
+    <div class="auth-form-panel">
+      <div class="summary-row"><span>Check-in</span><strong><%= formatDate(checkIn) %></strong></div>
+      <div class="summary-row"><span>Check-out</span><strong><%= formatDate(checkOut) %></strong></div>
+      <div class="summary-row">
+        <span>&#8377;<%= listing.price.toLocaleString("en-IN") %> x <%= nights.length %> <%= nights.length === 1 ? "night" : "nights" %></span>
+        <strong>&#8377;<%= subtotal.toLocaleString("en-IN") %></strong>
+      </div>
+      <div class="summary-row"><span>GST (<%= gstPercent %>%)</span><strong>&#8377;<%= gst.toLocaleString("en-IN") %></strong></div>
+      <div class="summary-row"><span>Total price</span><strong>&#8377;<%= total.toLocaleString("en-IN") %></strong></div>
+      <form action="<%= checkoutUrl %>" method="POST">
+        <button class="btn btn-primary auth-submit" type="submit">Confirm booking</button>
+      </form>
+      <p class="auth-switch">No payment is collected. <a href="/listings/<%= listing._id %>">Change dates</a></p>
+    </div>
+  </section>
+</div>

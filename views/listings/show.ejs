@@ -153,6 +153,22 @@
           <strong>&#8377;<%= listing.price.toLocaleString("en-IN") %></strong>
           <span>night</span>
         </div>
+        <% const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }); %>
+        <form action="/listings/<%= listing._id %>/checkout" method="GET" class="needs-validation mb-3" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="checkIn" class="form-label">Check-in</label>
+              <input id="checkIn" name="checkIn" type="date" min="<%= today %>" class="form-control" required />
+              <div class="invalid-feedback">Choose a date from today.</div>
+            </div>
+            <div class="form-field">
+              <label for="checkOut" class="form-label">Check-out</label>
+              <input id="checkOut" name="checkOut" type="date" min="<%= today %>" class="form-control" required />
+              <div class="invalid-feedback">Choose a later date.</div>
+            </div>
+          </div>
+          <button class="btn btn-primary auth-submit" type="submit">Go to checkout</button>
+        </form>
         <div class="summary-row"><span>Location</span><strong>
             <%= listing.location %>
           </strong></div>

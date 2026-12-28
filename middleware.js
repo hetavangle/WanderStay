@@ -6,7 +6,7 @@ const ExpressError = require("./utility/ExpressError");
 module.exports.isLoggedIn = (req, res, next) => {
     if (!req.isAuthenticated()) {
         req.session.redirectUrl = req.originalUrl;
-        req.flash("error", "Sign in to add a new property.");
+        req.flash("error", "Please sign in to continue.");
         return res.redirect("/login");
     }
     next();
